@@ -22,8 +22,11 @@ public class WeatherController {
     }
 
     @GetMapping
-    public List<Weather> getAllWeather() {
-        return weatherService.getAllWeather();
+    public List<Weather> getAllWeather(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        return weatherService.getAllWeather(page, size);
     }
 
     @GetMapping("/{id}")
